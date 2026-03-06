@@ -10,6 +10,7 @@ export {
   useChart,
 } from "./chart";
 export type { ChartConfig } from "./chart";
+export { FontAwesomeScript } from "./fontawesome-script";
 
 export { Accordion, Accordions } from "./accordion";
 
@@ -123,6 +124,19 @@ export { Checkbox } from "./checkbox";
 
 export { RadioGroup, RadioGroupItem } from "./radio-group";
 export { Spinner } from "./spinner";
+
+export {
+  DatePicker,
+  DatePickerSingle,
+  DatePickerRange,
+  createDateRangePresets,
+  createDateRangePreset,
+  getLastNDays,
+  getCurrentMonth,
+  getPreviousMonth,
+} from "./date-picker";
+export type { DatePickerProps, DateRange, Matcher } from "./date-picker";
+
 export {
   Card,
   CardHeader,
