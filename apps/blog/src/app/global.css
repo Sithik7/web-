@@ -9,6 +9,10 @@
     --color-fd-primary: var(--color-stroke-ppg);
 }
 
+.bg-blog {
+    background-color: var(--color-background-default);
+}
+
 .bg-blog::after {
     content: "";
     position: absolute;

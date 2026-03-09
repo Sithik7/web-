@@ -289,6 +289,12 @@ export function BlogGrid({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [currentCat, currentPage, pathname, router, totalPages]);
 
+  const formatTag = (tag: string) => {
+    return tag === "orm"
+      ? "ORM"
+      : tag.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+  };
+
   return (
     <>
       {/* Category pills (static "Show all" to match layout) */}
@@ -302,13 +308,13 @@ export function BlogGrid({
         {uniqueTags.map((category: string, idx: number) => (
           <Badge
             color={currentCat === category ? "ppg" : "neutral"}
-              onClick={() => {
-                const nextCategory =
-                  category === "show-all" || currentCat === category
-                    ? "show-all"
-                    : category;
-                setCategory(nextCategory);
-              }}
+            onClick={() => {
+              const nextCategory =
+                category === "show-all" || currentCat === category
+                  ? "show-all"
+                  : category;
+              setCategory(nextCategory);
+            }}
             className="cursor-pointer"
             label={formatTag(category)}
             key={idx}
